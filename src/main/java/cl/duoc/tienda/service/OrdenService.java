@@ -135,6 +135,9 @@ public class OrdenService {
 
         // FIX: al cancelar, reponemos stock (solo si antes no estaba cancelada,
         // garantizado por la transición: CANCELADA no está en su propio set de salida).
+        o.setEstado(nuevoEstado);
+        Orden guardada = ordenes.save(o);
+
         if (nuevoEstado == EstadoOrden.CANCELADA) {
             for (DetalleOrden d : o.getDetalles()) {
                 // incremento atómico en BD para evitar race con compras concurrentes
@@ -142,7 +145,6 @@ public class OrdenService {
             }
         }
 
-        o.setEstado(nuevoEstado);
-        return OrdenResponse.from(o);
+        return OrdenResponse.from(guardada);
     }
 }

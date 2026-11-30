@@ -131,10 +131,12 @@ class OrdenServiceTest {
         orden.getDetalles().add(detalle);
 
         when(ordenes.findById(5L)).thenReturn(Optional.of(orden));
+        when(ordenes.save(any(Orden.class))).thenAnswer(inv -> inv.getArgument(0));
 
         OrdenResponse res = ordenService.cambiarEstado(5L, EstadoOrden.CANCELADA);
 
         assertEquals(EstadoOrden.CANCELADA, res.estado());
+        verify(ordenes).save(orden);
         verify(productos).incrementarStock(10L, 2);
     }
 

@@ -1,4 +1,4 @@
-# 🎮 Tienda Gamer (LevelUp Gamer) — Frontend Web
+# 🎮 Level-Up Games — Backend Web
 
 ![React](https://img.shields.io/badge/React-18+-61DAFB?style=flat&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5+-646CFF?style=flat&logo=vite&logoColor=white)

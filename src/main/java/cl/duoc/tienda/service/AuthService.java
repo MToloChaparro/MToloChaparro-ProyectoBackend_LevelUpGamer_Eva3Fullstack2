@@ -23,7 +23,8 @@ public class AuthService {
     }
 
     public AuthResponse register(RegisterRequest r) {
-        if (!RunValidator.esValido(r.run())) throw new BusinessException("RUN inválido");
+        if (!RunValidator.esValido(r.run()))
+            throw new BusinessException("RUN inválido: revisa el número y el dígito verificador");
         if (repo.existsByCorreo(r.correo().trim().toLowerCase())) throw new BusinessException("El correo ya está registrado");
         if (repo.existsByRun(r.run().toUpperCase())) throw new BusinessException("El RUN ya está registrado");
         Usuario u = new Usuario();

@@ -19,7 +19,7 @@ LevelUp Gamer nace como un emprendimiento chileno dedicado a la comercializació
 
 - **Organización clara de un catálogo diverso**: Facilitar que los compradores encuentren rápidamente lo que buscan separando el inventario en macro-categorías (Videojuegos, Consolas, Figuras, Accesorios) y subcategorías por plataforma o marca (PlayStation, Xbox, Nintendo, Steam, Bandai), además de destacar ofertas vigentes.
 
-- **Autogestión del negocio sin depender de soporte técnico**: Contar con un panel administrativo intuitivo que permita al dueño crear, editar y eliminar productos (incluyendo la carga directa de imágenes), administrar categorías y actualizar precios promocionales de forma inmediata.
+- **Autogestión del negocio sin depender de soporte técnico**: Contar con un panel administrativo intuitivo que permita al dueño crear, editar y eliminar productos (incluida una galería ordenada de hasta ocho imágenes por producto), administrar categorías y actualizar precios promocionales de forma inmediata.
 
 - **Delegación segura de tareas mediante roles**: Permitir que el personal de ventas (Vendedores) consulte el catálogo y revise las órdenes recibidas para preparar los despachos, sin darles permisos para modificar precios, eliminar inventario o alterar configuraciones críticas reservadas al Administrador.
 

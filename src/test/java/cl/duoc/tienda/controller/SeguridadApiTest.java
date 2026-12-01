@@ -177,4 +177,23 @@ class SeguridadApiTest {
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.errors.correo").exists());
     }
+
+    @Test
+    void register_ConRunValido_CreaClienteQuePuedeIniciarSesion() throws Exception {
+        String registro = "{\"run\":\"190110222\",\"nombre\":\"Ana\",\"apellidos\":\"Soto\","
+            + "\"correo\":\"cliente.registro@gmail.com\",\"password\":\"clave12\","
+            + "\"direccion\":\"Calle 1\"}";
+
+        mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(registro))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.usuario.rol").value("CLIENTE"))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty())
+            .andExpect(jsonPath("$.refreshToken").isNotEmpty());
+
+        mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"correo\":\"cliente.registro@gmail.com\",\"password\":\"clave12\"}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.usuario.correo").value("cliente.registro@gmail.com"))
+            .andExpect(jsonPath("$.usuario.rol").value("CLIENTE"));
+    }
 }

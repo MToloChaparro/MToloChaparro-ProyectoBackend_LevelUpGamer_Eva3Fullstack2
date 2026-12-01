@@ -143,6 +143,58 @@ class ProductoServiceTest {
     }
 
     @Test
+    void crear_ConVariasImagenes_DebeGuardarLaPrimeraComoPrincipal() {
+        List<String> imagenes = List.of("data:image/png;base64,primera", "data:image/png;base64,segunda");
+        ProductoRequest request = new ProductoRequest(
+                "TEC-003",
+                "Teclado RGB",
+                "Teclado mecánico",
+                new BigDecimal("59990.00"),
+                null,
+                8,
+                2,
+                1L,
+                imagenes.get(0),
+                imagenes
+        );
+
+        when(productoRepository.existsByCodigo("TEC-003")).thenReturn(false);
+        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(categoriaEjemplo));
+        when(productoRepository.save(any(Producto.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Producto creado = productoService.crear(request);
+
+        assertEquals(imagenes, creado.getImagenes());
+        assertEquals(imagenes.get(0), creado.getImagenUrl());
+    }
+
+    @Test
+    void actualizar_DesdeClienteAntiguo_DebeConservarLasFotosSecundarias() {
+        productoEjemplo.setImagenes(new java.util.ArrayList<>(
+                List.of("foto-principal-antigua", "foto-secundaria")));
+        ProductoRequest request = new ProductoRequest(
+                "TEC-001",
+                "Teclado Mecánico RGB",
+                "Teclado mecánico switches red",
+                new BigDecimal("59990.00"),
+                new BigDecimal("49990.00"),
+                15,
+                5,
+                1L,
+                "foto-principal-nueva"
+        );
+
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(productoEjemplo));
+        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(categoriaEjemplo));
+        when(productoRepository.save(any(Producto.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Producto actualizado = productoService.actualizar(1L, request);
+
+        assertEquals(List.of("foto-principal-nueva", "foto-secundaria"), actualizado.getImagenes());
+        assertEquals("foto-principal-nueva", actualizado.getImagenUrl());
+    }
+
+    @Test
     void crear_CuandoCodigoYaExiste_DebeLanzarBusinessException() {
         ProductoRequest request = new ProductoRequest(
                 "TEC-001",

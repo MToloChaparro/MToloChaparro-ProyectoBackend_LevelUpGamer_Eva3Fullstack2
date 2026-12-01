@@ -17,11 +17,13 @@ class SeguridadYRunTest {
     void runValidator_ConRunValido_DebeRetornarTrue() {
         assertTrue(RunValidator.esValido("111111111"));
         assertTrue(RunValidator.esValido("222222222"));
+        assertTrue(RunValidator.esValido("190110222"));
     }
 
     @Test
     void runValidator_ConDigitoVerificadorIncorrecto_DebeRetornarFalse() {
         assertFalse(RunValidator.esValido("111111115"));
+        assertFalse(RunValidator.esValido("19011022K"));
         assertFalse(RunValidator.esValido("123"));
         assertFalse(RunValidator.esValido(null));
     }

@@ -7,7 +7,7 @@ public class AuthDtos {
     private static final String CORREO_DUOC = "^[\\w.+-]+@(duoc\\.cl|profesor\\.duoc\\.cl|gmail\\.com)$";
 
     public record RegisterRequest(
-        @NotBlank @Pattern(regexp = "^\\d{7,8}[0-9Kk]$", message = "RUN sin puntos ni guion, ej: 19011022K") String run,
+        @NotBlank @Pattern(regexp = "^\\d{7,8}[0-9Kk]$", message = "RUN sin puntos ni guion, ej: 190110222") String run,
         @NotBlank @Size(max = 50) String nombre,
         @NotBlank @Size(max = 100) String apellidos,
         @NotBlank @Size(max = 100) @Pattern(regexp = CORREO_DUOC, message = "Solo correos @duoc.cl, @profesor.duoc.cl o @gmail.com") String correo,

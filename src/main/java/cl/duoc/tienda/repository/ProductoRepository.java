@@ -13,6 +13,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     boolean existsByCodigo(String codigo);
     List<Producto> findByCategoriaId(Long categoriaId);
     List<Producto> findByPrecioOfertaNotNull();
+    List<Producto> findByCategoriaIdAndPrecioOfertaNotNull(Long categoriaId);
 
     /**
      * Descuento atómico de stock. Devuelve 1 si se actualizó, 0 si no había stock suficiente

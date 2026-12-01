@@ -20,7 +20,11 @@ public class ProductoService {
     }
 
     public List<Producto> listar(Long categoriaId, boolean soloOfertas) {
-        if (soloOfertas) return repo.findByPrecioOfertaNotNull();
+        if (soloOfertas) {
+            return categoriaId != null
+                ? repo.findByCategoriaIdAndPrecioOfertaNotNull(categoriaId)
+                : repo.findByPrecioOfertaNotNull();
+        }
         return categoriaId != null ? repo.findByCategoriaId(categoriaId) : repo.findAll();
     }
 

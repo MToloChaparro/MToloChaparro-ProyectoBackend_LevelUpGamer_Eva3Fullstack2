@@ -78,6 +78,18 @@ class ProductoServiceTest {
     }
 
     @Test
+    void listar_OfertasPorCategoria_DebeAplicarAmbosFiltros() {
+        when(productoRepository.findByCategoriaIdAndPrecioOfertaNotNull(1L))
+            .thenReturn(List.of(productoEjemplo));
+
+        List<Producto> resultado = productoService.listar(1L, true);
+
+        assertEquals(1, resultado.size());
+        verify(productoRepository).findByCategoriaIdAndPrecioOfertaNotNull(1L);
+        verify(productoRepository, never()).findByPrecioOfertaNotNull();
+    }
+
+    @Test
     void listar_PorCategoria_DebeFiltrarPorCategoriaId() {
         when(productoRepository.findByCategoriaId(1L)).thenReturn(List.of(productoEjemplo));
 

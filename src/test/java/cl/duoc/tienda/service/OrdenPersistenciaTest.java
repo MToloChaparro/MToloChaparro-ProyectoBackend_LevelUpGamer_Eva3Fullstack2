@@ -126,6 +126,17 @@ class OrdenPersistenciaTest {
     }
 
     @Test
+    void cambiarEstado_AlCancelarDosVeces_SoloReponeStockUnaVez() {
+        OrdenResponse creada = ordenService.crear("ana@gmail.com",
+            new OrdenRequest("Calle 1", List.of(new Item(productoId, 3))));
+
+        ordenService.cambiarEstado(creada.id(), EstadoOrden.CANCELADA);
+        ordenService.cambiarEstado(creada.id(), EstadoOrden.CANCELADA);
+
+        assertEquals(10, stockEnBd());
+    }
+
+    @Test
     void cambiarEstado_TransicionValida_PersisteElNuevoEstado() {
         OrdenResponse creada = ordenService.crear("ana@gmail.com",
             new OrdenRequest("Calle 1", List.of(new Item(productoId, 1))));

@@ -119,7 +119,7 @@ public class OrdenService {
      */
     @Transactional
     public OrdenResponse cambiarEstado(Long id, EstadoOrden nuevoEstado) {
-        Orden o = ordenes.findById(id)
+        Orden o = ordenes.findByIdForUpdate(id)
             .orElseThrow(() -> new NotFoundException("Orden no encontrada: " + id));
 
         EstadoOrden actual = o.getEstado();

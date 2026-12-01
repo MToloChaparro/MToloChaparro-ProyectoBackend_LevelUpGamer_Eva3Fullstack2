@@ -68,6 +68,17 @@ El archivo `src/main/resources/application.properties` cuenta con valores por de
 
 Clona el repositorio, entra en la carpeta raíz del proyecto backend y ejecuta:
 
+**En Windows PowerShell:**
+```powershell
+# Ajusta la ruta para que apunte a un JDK 17 o superior instalado.
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21.0.11"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+$env:DB_USER = "root"
+$env:DB_PASSWORD = ""
+$env:JWT_SECRET = "clave-secreta-tienda-gamer-fullstack2-2026"
+mvn spring-boot:run
+```
+
 **En Linux / macOS / Git Bash:**
 ```bash
 export DB_USER=root
@@ -75,6 +86,18 @@ export DB_PASSWORD=""
 export JWT_SECRET="clave-secreta-tienda-gamer-fullstack2-2026"
 mvn spring-boot:run
 ```
+
+El backend queda disponible en `http://localhost:8081` por defecto. Si necesitas otro puerto, configura `SERVER_PORT`. El frontend usa `http://localhost:8081/api/v1` por defecto; puedes cambiarlo con `VITE_API_URL`.
+
+### 3. Ejecutar las Pruebas
+
+Desde la raíz del proyecto, ejecuta:
+
+```powershell
+mvn clean test
+```
+
+`clean` elimina clases de test antiguas antes de recompilar y ejecutar la suite.
 
 ### 📁 - Estructura del Proyecto
 ```bash

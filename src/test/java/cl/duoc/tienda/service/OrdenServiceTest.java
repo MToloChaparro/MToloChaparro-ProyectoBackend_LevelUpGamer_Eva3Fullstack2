@@ -130,7 +130,7 @@ class OrdenServiceTest {
         detalle.setPrecioUnitario(new BigDecimal("45000"));
         orden.getDetalles().add(detalle);
 
-        when(ordenes.findById(5L)).thenReturn(Optional.of(orden));
+        when(ordenes.findByIdForUpdate(5L)).thenReturn(Optional.of(orden));
         when(ordenes.save(any(Orden.class))).thenAnswer(inv -> inv.getArgument(0));
 
         OrdenResponse res = ordenService.cambiarEstado(5L, EstadoOrden.CANCELADA);
@@ -147,7 +147,7 @@ class OrdenServiceTest {
         orden.setUsuario(usuario);
         orden.setEstado(EstadoOrden.ENTREGADA);
 
-        when(ordenes.findById(6L)).thenReturn(Optional.of(orden));
+        when(ordenes.findByIdForUpdate(6L)).thenReturn(Optional.of(orden));
 
         assertThrows(
             BusinessException.class,
